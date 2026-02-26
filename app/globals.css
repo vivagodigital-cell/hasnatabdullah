@@ -1,26 +1,35 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --font-sans: var(--font-anek-bangla), "Inter", sans-serif;
+  --font-display: var(--font-tiro-bangla), "Outfit", serif;
+  --font-bengali: var(--font-anek-bangla), sans-serif;
+  --color-brand-primary: #0f172a;
+  --color-brand-accent: #059669;
+  --color-brand-light: #f8fafc;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@layer base {
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  html,
+  body {
+    font-family: var(--font-anek-bangla), sans-serif;
+    @apply bg-white text-slate-900;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.section-label {
+  @apply text-[10px] font-bold uppercase tracking-[0.2em] text-slate-400 mb-4 flex items-center gap-2;
+}
+
+.section-label::after {
+  @apply content-[""] h-px w-8 bg-slate-200;
+}
+
+.btn-primary {
+  @apply bg-slate-900 text-white px-8 py-4 font-bold transition-all hover:bg-slate-800 flex items-center gap-3;
+}
+
+.btn-secondary {
+  @apply border border-slate-200 text-slate-900 px-8 py-4 font-bold transition-all hover:bg-slate-50 flex items-center gap-3;
 }
